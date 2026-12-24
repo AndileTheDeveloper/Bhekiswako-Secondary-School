@@ -1675,8 +1675,8 @@
           animation: none;
         }
 
-        #hero-title {
-          animation: none;
+        .hero-message {
+          transition: none;
         }
       }
 
@@ -1810,6 +1810,31 @@
         display: none;
       }
 
+      .hero-message-stack {
+        display: grid;
+        min-width: 0;
+      }
+
+      .hero-message {
+        grid-area: 1 / 1;
+        min-width: 0;
+        opacity: 0;
+        transform: translateY(1.25rem);
+        transition: opacity 650ms ease, transform 650ms ease;
+        pointer-events: none;
+      }
+
+      .hero-message.is-active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .hero-message.is-leaving {
+        opacity: 0;
+        transform: translateY(-1.25rem);
+      }
+
       .hero h1 {
         max-width: 820px;
         margin-block: 1.25rem;
@@ -1817,19 +1842,6 @@
         font-size: clamp(2.8rem, 4.8vw, 4.2rem);
         letter-spacing: -0.06em;
         line-height: 0.98;
-        animation: latest-news-in 700ms ease-out both;
-      }
-
-      @keyframes latest-news-in {
-        from {
-          opacity: 0;
-          transform: translateY(0.45em);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
       }
 
       .hero-copy {
@@ -2373,15 +2385,39 @@
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-content">
-            <h1 id="hero-title">Latest News</h1>
-            <div class="hero-actions">
-              <a class="button button-primary" href="./news.html">
-                Read latest news
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <a class="button button-secondary" href="#programmes">Discover our school</a>
+            <div class="hero-message-stack">
+              <div class="hero-message is-active" data-hero-message aria-hidden="false">
+                <span class="eyebrow">Welcome to Bhekiswako Secondary School</span>
+                <h1 id="hero-title">Learning today.<br>Building tomorrow.</h1>
+                <p class="hero-copy">
+                  We strive to provide quality education and develop every learner’s full potential.
+                </p>
+                <div class="hero-actions">
+                  <a class="button button-primary" href="#admissions">
+                    Admissions
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                  <a class="button button-secondary" href="#programmes">Discover our school</a>
+                </div>
+              </div>
+              <div class="hero-message" data-hero-message aria-hidden="true" inert>
+                <span class="eyebrow">School updates</span>
+                <h1 id="hero-title-news">Latest News</h1>
+                <p class="hero-copy">
+                  Visit our news page for the latest announcements and updates from Bhekiswako Secondary School.
+                </p>
+                <div class="hero-actions">
+                  <a class="button button-primary" href="./news.html">
+                    Read latest news
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                  <a class="button button-secondary" href="#programmes">Discover our school</a>
+                </div>
+              </div>
             </div>
           </div>
           <div class="hero-controls">
@@ -2733,6 +2769,7 @@
       const toggleSlideshow = carousel.querySelector("[data-slide-toggle]");
       const pauseIcon = carousel.querySelector("[data-pause-icon]");
       const playIcon = carousel.querySelector("[data-play-icon]");
+      const heroMessages = [...carousel.querySelectorAll("[data-hero-message]")];
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const slideDuration = 7500;
       let activeSlide = 0;
@@ -2758,6 +2795,24 @@
 
       currentYear.textContent = new Date().getFullYear();
       slideTotal.textContent = String(slides.length).padStart(2, "0");
+
+      function showLatestNewsMessage() {
+        const [welcomeMessage, latestNewsMessage] = heroMessages;
+        if (document.hidden || welcomeMessage.contains(document.activeElement)) {
+          window.setTimeout(showLatestNewsMessage, slideDuration);
+          return;
+        }
+
+        welcomeMessage.classList.remove("is-active");
+        welcomeMessage.classList.add("is-leaving");
+        welcomeMessage.setAttribute("aria-hidden", "true");
+        welcomeMessage.inert = true;
+
+        latestNewsMessage.inert = false;
+        latestNewsMessage.setAttribute("aria-hidden", "false");
+        latestNewsMessage.classList.add("is-active");
+        carousel.setAttribute("aria-labelledby", "hero-title-news");
+      }
 
       function openSchoolInfoAnswer() {
         if (!window.location.hash) {
@@ -2950,6 +3005,7 @@
 
       updatePauseControl();
       scheduleNextSlide();
+      window.setTimeout(showLatestNewsMessage, slideDuration);
     </script>
   </body>
 </html>
