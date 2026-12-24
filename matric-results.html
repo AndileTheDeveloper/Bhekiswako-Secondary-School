@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse published matric result links for Bhekiswako Secondary School, from 2017 to 2025.">
+    <meta name="theme-color" content="#7b1e3a">
+    <title>Matric Results | Bhekiswako Secondary School</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #303438;
+        --muted: #6e7478;
+        --maroon: #7b1e3a;
+        --maroon-dark: #571126;
+        --rose-pale: #f8edf0;
+        --line: #e3e8ec;
+        --paper: #fff;
+        --serif: "Arial Black", "Arial Narrow", Impact, sans-serif;
+        --sans: "Trebuchet MS", "Segoe UI", sans-serif;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      a { color: inherit; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #d2a744; outline-offset: 4px; }
+      .container { width: min(1120px, calc(100% - 3rem)); margin-inline: auto; }
+      .skip-link {
+        position: absolute;
+        top: .75rem;
+        left: .75rem;
+        z-index: 3;
+        padding: .65rem 1rem;
+        transform: translateY(-160%);
+        color: #fff;
+        background: var(--maroon-dark);
+      }
+      .skip-link:focus { transform: translateY(0); }
+      .topbar { background: #fff; }
+      .topbar-inner { display: flex; min-height: 104px; align-items: center; }
+      .brand { display: inline-flex; align-items: center; gap: .85rem; color: inherit; text-decoration: none; }
+      .brand-mark {
+        display: grid;
+        width: 62px;
+        height: 62px;
+        place-items: center;
+        border-radius: 10px;
+        color: #fff;
+        background: linear-gradient(145deg, var(--maroon), var(--maroon-dark));
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+      .brand-name { display: grid; line-height: 1.2; }
+      .brand-name strong { color: var(--maroon); font-size: 1.25rem; }
+      .brand-name span { color: var(--muted); }
+      .site-nav { background: linear-gradient(100deg, var(--maroon-dark), var(--maroon)); }
+      .nav-inner { display: flex; min-height: 58px; align-items: center; gap: 1.5rem; }
+      .site-nav-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+      .site-nav a { color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; }
+      .site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+      .page-hero { padding-block: clamp(3.5rem, 8vw, 6rem); color: #fff; background: linear-gradient(115deg, var(--maroon-dark), var(--maroon)); }
+      .eyebrow { color: #f8edf0; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      h1, h2 { font-family: var(--serif); font-weight: 400; }
+      .page-hero h1 { margin: .5rem 0; font-size: clamp(2.6rem, 7vw, 4.25rem); line-height: 1.05; }
+      .page-hero p { max-width: 650px; margin: 0; color: rgb(255 255 255 / 88%); }
+      .results-section { padding-block: clamp(3rem, 7vw, 5rem); }
+      .results-section h2 { margin: 0 0 .5rem; font-size: clamp(2rem, 4vw, 2.8rem); }
+      .results-intro { max-width: 720px; margin: 0 0 1.75rem; color: var(--muted); }
+      .results-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+      .result-link {
+        display: flex;
+        min-height: 88px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--maroon-dark);
+        background: #fff;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color 150ms ease, transform 150ms ease;
+      }
+      .result-link:hover { transform: translateY(-2px); border-color: var(--maroon); }
+      .result-link span:last-child { color: var(--maroon); font-size: 1.2rem; }
+      .notice {
+        margin-top: 1.5rem;
+        padding: 1rem 1.25rem;
+        border-left: 4px solid #d2a744;
+        background: var(--rose-pale);
+      }
+      .source-link { color: var(--maroon-dark); font-weight: 700; }
+      .site-footer { padding-block: 1.5rem; color: #fff; background: var(--maroon-dark); }
+      .footer-inner { display: flex; justify-content: space-between; gap: 1rem; }
+      .footer-inner a { color: #fff; font-weight: 700; text-decoration: none; }
+      @media (max-width: 700px) {
+        .container { width: min(100% - 2rem, 520px); }
+        .nav-inner { padding-block: .8rem; }
+        .site-nav-links { gap: .65rem 1rem; }
+        .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .footer-inner { flex-direction: column; }
+      }
+      @media (max-width: 420px) { .results-grid { grid-template-columns: 1fr; } }
+
+      body {
+        background: #f4ecdf;
+        font-family: var(--sans);
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+      }
+
+      .topbar {
+        background: #fbf8f1;
+      }
+
+      .topbar-inner {
+        min-height: 92px;
+      }
+
+      .brand-mark {
+        border-radius: 50%;
+        color: #381222;
+        background: #d2a744;
+        font-family: var(--serif);
+      }
+
+      .brand-name strong {
+        color: #381222;
+        font-family: var(--sans);
+        font-size: 1.25rem;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-name span {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+      }
+
+      .site-nav {
+        background: #381222;
+      }
+
+      .nav-inner {
+        justify-content: flex-start;
+      }
+
+      .site-nav-links {
+        gap: clamp(0.9rem, 2vw, 1.7rem);
+      }
+
+      .site-nav a {
+        font-size: 0.78rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .page-hero {
+        display: flex;
+        min-height: 390px;
+        align-items: center;
+        border-radius: 0 0 0 120px;
+        color: #381222;
+        background: #d2a744;
+      }
+
+      .page-hero .container {
+        width: min(1120px, calc(100% - 3rem));
+      }
+
+      .eyebrow {
+        color: #7b1e3a;
+      }
+
+      .page-hero h1 {
+        max-width: 900px;
+        margin: 0.5rem 0;
+        font-size: clamp(3.5rem, 8vw, 7rem);
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        line-height: 0.9;
+      }
+
+      .page-hero p {
+        max-width: 620px;
+        color: #4c302e;
+        font-size: 1.05rem;
+      }
+
+      .results-section {
+        padding-block: clamp(3.5rem, 7vw, 6rem);
+      }
+
+      .results-section .container {
+        display: grid;
+        align-items: start;
+        gap: 0 4rem;
+        grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
+      }
+
+      .results-section h2 {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 0 0 0.8rem;
+        font-size: clamp(2.3rem, 4vw, 3.8rem);
+        line-height: 0.98;
+      }
+
+      .results-intro {
+        grid-column: 1;
+        grid-row: 2;
+        margin: 0;
+      }
+
+      .results-grid {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .result-link {
+        min-height: 78px;
+        padding: 0.8rem 0.25rem;
+        border: 0;
+        border-bottom: 1px solid #d9c8b6;
+        border-radius: 0;
+        background: transparent;
+        font-family: var(--serif);
+        font-size: 1.35rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+
+      .result-link:first-child {
+        border-top: 1px solid #d9c8b6;
+      }
+
+      .result-link:hover {
+        transform: translateX(8px);
+        border-color: #7b1e3a;
+      }
+
+      .result-link span:last-child {
+        color: #7b1e3a;
+        font-family: var(--sans);
+        font-size: 1.35rem;
+      }
+
+      .notice {
+        grid-column: 1;
+        grid-row: 3;
+        margin-top: 2rem;
+        padding: 1.1rem 1.2rem;
+        border: 0;
+        border-top: 5px solid #d2a744;
+        color: #fff;
+        background: #381222;
+      }
+
+      .results-section .container > p:last-child {
+        grid-column: 1;
+        grid-row: 4;
+        align-self: end;
+      }
+
+      .source-link {
+        color: #7b1e3a;
+      }
+
+      .site-footer {
+        padding-block: 1.4rem;
+        color: #381222;
+        background: #d2a744;
+      }
+
+      .footer-inner a {
+        color: #381222;
+      }
+
+      @media (max-width: 700px) {
+        .topbar-inner {
+          min-height: 78px;
+        }
+
+        .page-hero {
+          min-height: 330px;
+          border-radius: 0 0 0 62px;
+        }
+
+        .page-hero .container {
+          width: min(100% - 2rem, 520px);
+        }
+
+        .results-section .container {
+          display: block;
+          width: min(100% - 2rem, 520px);
+        }
+
+        .results-intro {
+          margin-bottom: 1.5rem;
+        }
+
+        .results-grid {
+          margin-bottom: 1.5rem;
+        }
+
+        .notice {
+          margin-top: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <a class="brand" href="./index.html" aria-label="Bhekiswako Secondary School home">
+            <span class="brand-mark" aria-hidden="true">BS</span>
+            <span class="brand-name"><strong>Bhekiswako</strong><span>Secondary School</span></span>
+          </a>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="container nav-inner">
+          <div class="site-nav-links">
+            <a href="./index.html">Home</a>
+            <a href="./index.html#about">About us</a>
+            <a href="./matric-results.html" aria-current="page">Matric Results</a>
+            <a href="./news.html">News</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./contact.html">Contact us</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <span class="eyebrow">Academic news</span>
+          <h1 id="page-title">Matric Results</h1>
+          <p>Find published result pages for Bhekiswako Secondary School. Nine exam years are listed, from 2017 to 2025.</p>
+        </div>
+      </section>
+      <section class="results-section">
+        <div class="container">
+          <h2>Choose an exam year</h2>
+          <p class="results-intro">These links open the result details published by SchoolsDigest. The directory notes that its exam results are unofficial; verify results with the Department of Basic Education.</p>
+          <div class="results-grid">
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2025-matric-results/"><span>2025 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2024-matric-results/"><span>2024 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2023-matric-results/"><span>2023 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2022-matric-results/"><span>2022 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2021-matric-results/"><span>2021 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2020-matric-results/"><span>2020 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2019-matric-results/"><span>2019 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2018-matric-results/"><span>2018 results</span><span aria-hidden="true">↗</span></a>
+            <a class="result-link" href="https://schoolsdigest.co.za/matriculation/bhekiswako-secondary-school-2017-matric-results/"><span>2017 results</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="notice">Result information is provided by a third-party directory and may change. For official results and confirmation, consult the Department of Basic Education.</p>
+          <p>Source: <a class="source-link" href="https://schoolsdigest.co.za/listings/bhekiswako-secondary-school/">Bhekiswako Secondary School profile on SchoolsDigest</a>.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Bhekiswako Secondary School · Hazyview, Mpumalanga</span>
+        <a href="./index.html">Back to home</a>
+      </div>
+    </footer>
+  </body>
+</html>
